@@ -1,0 +1,111 @@
+{
+  "id": "tali-dayan",
+  "name": "טלי דיין חברת עורכי דין",
+  "name_en": "Tali Dayan Law Office",
+  "branding": { "primary": "#203A77", "secondary": "#8BB6E7", "accent": "#C9A93C", "font": "Heebo" },
+  "locations": [
+    { "id": "ashkelon", "name": "משרד אשקלון" },
+    { "id": "sderot", "name": "משרד שדרות" }
+  ],
+  "staff": [
+    { "id": "tali", "name": "עו״ד טלי דיין", "roles": ["tali", "lawyer"] },
+    { "id": "nofar", "name": "נופר", "roles": ["nofar"] },
+    { "id": "lawyer-sample", "name": "עו״ד לדוגמה", "roles": ["lawyer"] }
+  ],
+  "languages": [
+    { "id": "he", "label": "עברית" },
+    { "id": "ru", "label": "Русский" },
+    { "id": "en", "label": "English" },
+    { "id": "am", "label": "አማርኛ" },
+    { "id": "ar", "label": "العربية" }
+  ],
+  "practice_areas": [
+    { "id": "work_accident", "label": "תאונת עבודה", "workflow": "work_accident",
+      "questions": ["מתי אירעה התאונה?", "מה היו נסיבות התאונה?", "מה הפגיעה?"],
+      "meeting_documents": ["תעודת זהות", "אישורי מחלה ותעודות רפואיות", "סיכום ביקור בחדר מיון", "הודעת מעסיק על הפגיעה", "תלושי שכר (3 חודשים)"] },
+    { "id": "road_accident", "label": "תאונת דרכים", "workflow": null,
+      "questions": ["מתי אירעה התאונה?", "מה היו נסיבות התאונה?", "מה הפגיעה?"],
+      "meeting_documents": ["תעודת זהות", "אישור משטרה", "פוליסת ביטוח חובה", "תיעוד רפואי"] },
+    { "id": "work_disability", "label": "נכות מעבודה", "workflow": "work_accident",
+      "questions": ["האם התאונה הוכרה כתאונת עבודה?", "האם היו ועדות קודמות?"],
+      "meeting_documents": ["תעודת זהות", "החלטת הכרה", "פרוטוקולים קודמים", "תיעוד רפואי"] },
+    { "id": "general_disability", "label": "נכות כללית", "workflow": null,
+      "questions": ["מה הגיל?", "מה המצב הרפואי?", "האם את/ה עובד/ת כיום?"],
+      "meeting_documents": ["תעודת זהות", "חוות דעת רפואיות"] },
+    { "id": "disabled_child", "label": "ילד נכה", "workflow": null,
+      "questions": ["מה גיל הילד/ה?", "מה האבחנות?"],
+      "meeting_documents": ["תעודת זהות הורים", "אבחונים", "מכתב רופא מטפל"] },
+    { "id": "nii_rights", "label": "מיצוי זכויות ביטוח לאומי", "workflow": null,
+      "questions": ["על איזו זכות מדובר?", "האם הוגשו תביעות קודמות?"],
+      "meeting_documents": ["תעודת זהות", "החלטות קודמות של המל״ל"] },
+    { "id": "other", "label": "אחר", "workflow": null,
+      "questions": ["ספרו לנו בקצרה במה מדובר."],
+      "meeting_documents": ["תעודת זהות"] }
+  ],
+  "signature_documents": ["הסכם שכר טרחה", "ייפוי כוח", "ויתור סודיות רפואית", "ייפוי כוח מייצגים"],
+  "fees": { "default_percent": 15, "vat_percent": 18, "note": "Placeholder. Real percentage comes from the signed fee agreement; legal cap to be confirmed by Tali." },
+  "billing": { "reminders_before_escalation": 2 },
+  "messages": {
+    "he": {
+      "greeting": "שלום, הגעתם למשרדה של עורכת הדין טלי דיין, באיזה תחום נוכל לסייע?",
+      "choose_language": "בחרו שפה:",
+      "choose_area": "בחרו תחום (השיבו במספר):",
+      "invalid_choice": "לא הבנו את הבחירה. אנא השיבו במספר מהרשימה.",
+      "will_call_back": "משרדנו יחזור אליכם בהקדם האפשרי.",
+      "meeting_scheduled": "שלום {name}, נקבעה עבורך פגישה אישית עם עו״ד טלי דיין ביום {date} בשעה {time} ב{location}. יש להביא {documents}. ניתן להעבירם כבר כעת בהודעה חוזרת.",
+      "meeting_reminder": "תזכורת: מחר, {date} בשעה {time}, פגישה אישית עם עו״ד טלי דיין ב{location}.",
+      "missing_documents": "שלום {name}, כדי להתקדם בתיק חסרים לנו: {documents}. אפשר לצלם ולשלוח כאן.",
+      "injury_claim_filed": "תביעתך לדמי פגיעה הוגשה למל״ל. אנו ממתינים להחלטה בדבר הכרה בתאונת עבודה. בכפוף לזכאות ניתן לקבל דמי פגיעה לפי התעודות הרפואיות עד 91 ימים. ניתן לשלוח תעודות נוספות בהודעה חוזרת.",
+      "nii_requests_documents": "שלום {name}, המוסד לביטוח לאומי מבקש להשלים: {documents}. אפשר לצלם ולשלוח כאן.",
+      "disability_claim_filed": "תביעת הנכות הוגשה וכעת אנו ממתינים למועד ועדה רפואית.",
+      "committee_scheduled": "שלום {name}, נקבעה לך ועדה רפואית ({field}) ביום {date} בשעה {time} ב{location}.",
+      "committee_rescheduled": "שלום {name}, מועד הוועדה הרפואית עודכן רשמית ל-{date} בשעה {time}.",
+      "temporary_monthly_reminder": "שלום {name}, תזכורת חודשית: חשוב להמשיך במעקב הרפואי. אפשר לשלוח כאן מסמכים רפואיים עדכניים.",
+      "end_of_temporary_filed": "הבקשה בתום תקופת הנכות הזמנית הוגשה. נעדכן כשיתקבל זימון לוועדה.",
+      "payment_request": "שלום {name}, ביטוח לאומי אישר תשלום בתיק שלך. לפי הסכם שכר הטרחה, הסכום לתשלום הוא {amount} כולל מע״מ.",
+      "payment_reminder": "שלום {name}, תזכורת לתשלום שכר הטרחה בסך {amount}."
+    }
+  },
+  "workflows": {
+    "work_accident": {
+      "label": "תאונת עבודה",
+      "initial": "new_case",
+      "stages": {
+        "new_case": { "label": "תיק חדש", "spec_stage": 4, "actions": {
+          "intro_call_done": { "actors": ["lawyer"], "to": "collecting_documents" } } },
+        "collecting_documents": { "label": "השלמת מסמכים", "spec_stage": 4, "actions": {
+          "remind_missing": { "actors": ["system", "nofar"], "effects": ["message:missing_documents"] },
+          "mark_ready": { "actors": ["system"], "to": "ready_for_claim", "effects": ["alert:lawyer:התיק מוכן להכנת תביעה"] } } },
+        "ready_for_claim": { "label": "הכנת תביעת דמי פגיעה", "spec_stage": 5, "actions": {
+          "approve_injury_claim": { "actors": ["lawyer"], "lawyer_approval": true, "to": "injury_claim_filed", "effects": ["submit:injury_benefit_claim", "message:injury_claim_filed"] } } },
+        "injury_claim_filed": { "label": "ממתין להחלטת מל״ל", "spec_stage": 6, "actions": {
+          "nii_recognized": { "actors": ["system"], "to": "recognized", "effects": ["alert:lawyer:התקבלה הכרה ודמי פגיעה: בחינת תביעת נכות מעבודה"] },
+          "nii_rejected": { "actors": ["system"], "effects": ["alert:lawyer:החלטה חריגה: בדיקת מועדי השגה"] },
+          "nii_requests_documents": { "actors": ["system"], "effects": ["documents:add_required", "message:nii_requests_documents"] } } },
+        "recognized": { "label": "בחינת תביעת נכות מעבודה", "spec_stage": 7, "actions": {
+          "approve_disability_claim": { "actors": ["lawyer"], "lawyer_approval": true, "to": "disability_claim_filed", "effects": ["submit:work_disability_claim", "message:disability_claim_filed"] } } },
+        "disability_claim_filed": { "label": "ממתין לזימון לוועדה", "spec_stage": 8, "actions": {
+          "committee_summoned": { "actors": ["system"], "to": "committee_scheduled", "effects": ["committee:schedule", "message:committee_scheduled", "alert:lawyer:זימון לוועדה רפואית הוזן ליומן"] } } },
+        "committee_scheduled": { "label": "ועדה נקבעה", "spec_stage": 8, "actions": {
+          "request_reschedule": { "actors": ["nofar", "lawyer"], "effects": ["committee:reschedule_requested"] },
+          "reschedule_approved": { "actors": ["system"], "effects": ["committee:reschedule_approved", "message:committee_rescheduled"] },
+          "committee_held": { "actors": ["lawyer"], "to": "awaiting_decision" } } },
+        "awaiting_decision": { "label": "ממתין לפרוטוקול", "spec_stage": 9, "actions": {
+          "protocol_received": { "actors": ["system"], "to": "decision_received", "effects": ["decision:store", "alert:lawyer:התקבלה החלטת ועדה: שיחה עם הלקוח"] } } },
+        "decision_received": { "label": "החלטת ועדה", "spec_stage": 9, "actions": {
+          "send_to_billing": { "actors": ["lawyer"], "effects": ["billing:create"] },
+          "open_appeal": { "actors": ["lawyer"], "effects": ["deadline:appeal"] },
+          "start_temporary_tracking": { "actors": ["lawyer", "system"], "to": "temporary_disability" },
+          "start_road_accident_track": { "actors": ["lawyer"], "to": "road_accident_claim" },
+          "close_case": { "actors": ["lawyer"], "to": "closed" } } },
+        "temporary_disability": { "label": "מעקב נכות זמנית", "spec_stage": 11, "actions": {
+          "monthly_reminder": { "actors": ["system"], "effects": ["message:temporary_monthly_reminder"] },
+          "approve_end_of_temporary_letter": { "actors": ["lawyer"], "lawyer_approval": true, "to": "disability_claim_filed", "effects": ["submit:end_of_temporary_letter", "message:end_of_temporary_filed"] } } },
+        "road_accident_claim": { "label": "מסלול פלת״ד", "spec_stage": 12, "actions": {
+          "approve_demand_letter": { "actors": ["lawyer"], "lawyer_approval": true, "effects": ["road:send_demand_letter"] },
+          "close_case": { "actors": ["lawyer"], "to": "closed" } } },
+        "closed": { "label": "סגור", "spec_stage": null, "actions": {} }
+      }
+    }
+  }
+}

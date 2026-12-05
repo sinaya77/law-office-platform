@@ -1,0 +1,13 @@
+{
+  "name": "law-office-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Case management and automation for Israeli law offices. First office: Tali Dayan.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "test": "node --no-warnings --test \"test/**/*.test.js\"",
+    "demo": "node --no-warnings scripts/demo.js"
+  }
+}
