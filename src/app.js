@@ -43,14 +43,14 @@ export function createApp({ dbFile = ':memory:', mode, clock = () => new Date(),
     ctx.scan = scanService(ctx);
 
     // One WhatsApp entry point: files go to the open case (or lead), everything else to the bot.
-    ctx.inbound = async ({ from, text = '', filename }) => {
+    ctx.inbound = async ({ from, text = '', filename, name }) => {
       const phone = normPhone(from);
       if (!phone) throw new InputError('from is required');
       const open = repo.find(O, 'case', c => normPhone(c.client.phone) === phone && c.stage !== 'closed');
       if (filename && open) return { routedTo: 'case', ...(await ctx.cases.receiveDocument(open.id, { filename, caption: text })) };
       const lead = repo.find(O, 'lead', l => normPhone(l.client.phone) === phone && ['meeting_scheduled', 'reminded'].includes(l.stage));
       if (filename && lead) return { routedTo: 'lead', lead: ctx.leads.attachDocument(lead.id, { filename }) };
-      return { routedTo: 'bot', ...(await ctx.bot.handle(phone, text)) };
+      return { routedTo: 'bot', ...(await ctx.bot.handle(phone, text, { name })) };
     };
 
     // Dashboard counters from the spec appendix.

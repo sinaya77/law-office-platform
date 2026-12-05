@@ -8,7 +8,7 @@ Case management and automation for Israeli law offices handling National Insuran
 Needs Node.js 22.13 or newer. No packages to install.
 
 ```bash
-npm test        # 10 end-to-end tests of stages 1–10
+npm test        # end-to-end tests of stages 1–10 and the WhatsApp webhook
 npm run demo    # one invented client, stages 1–10, printed in the terminal
 npm start       # API on http://localhost:3000
 ```
@@ -19,6 +19,8 @@ curl -X POST localhost:3000/tali-dayan/webhooks/whatsapp \
   -H 'Content-Type: application/json' -d '{"from":"+972500000001","text":"שלום"}'
 ```
 Staff actions pass the acting person in a header for now, e.g. `-H 'X-Actor: nofar:nofar'`.
+
+To talk to the bot from a real phone through Meta's free test number, follow `docs/setup/whatsapp-test-number.md`.
 
 ## Layout
 | Path | What |

@@ -23,15 +23,16 @@ export function botService(ctx) {
     return text;
   }
 
-  async function handle(phone, text) {
+  async function handle(phone, text, { name = null } = {}) {
     let s = repo.find(O, 'bot_session', x => x.phone === phone && !x.done);
     if (!s) s = repo.insert(O, 'bot_session', { phone, step: 'greeting', lang: 'he', area: null, answers: {}, q: 0, transcript: [], done: false });
+    if (name) s.whatsapp_name = name;
     s.transcript.push({ from: 'client', text });
     const out = [];
     const finish = async human => {
       out.push(await reply(phone, t('will_call_back', s.lang)));
       s.done = true;
-      const lead = ctx.leads.createFromBot({ phone, language: s.lang, areaId: s.area, answers: s.answers, human, transcript: s.transcript });
+      const lead = ctx.leads.createFromBot({ phone, language: s.lang, areaId: s.area, answers: s.answers, human, transcript: s.transcript, whatsappName: s.whatsapp_name || null });
       s.lead_id = lead.id;
     };
 

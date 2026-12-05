@@ -9,10 +9,10 @@ export function leadService(ctx) {
   const need = (actor, ...roles) => { checkActor(office, actor); if (!roles.includes(actor.role)) throw new ForbiddenError(`${actor.role} cannot do this`); };
   const stageIs = (l, ...s) => { if (!s.includes(l.stage)) throw new WorkflowError(`lead is in stage "${l.stage}"`); };
 
-  function createFromBot({ phone, language, areaId, answers, human, transcript }) {
+  function createFromBot({ phone, language, areaId, answers, human, transcript, whatsappName = null }) {
     const a = area(areaId);
     const lead = repo.insert(O, 'lead', {
-      client: { name: null, phone, language }, area: areaId, answers, transcript,
+      client: { name: null, whatsapp_name: whatsappName, phone, language }, area: areaId, answers, transcript,
       stage: human ? 'human_requested' : 'new', documents: [], meeting: null
     });
     repo.log(O, 'lead', lead.id, 'system', 'lead_created', human ? 'human requested' : 'bot questionnaire completed');

@@ -2,6 +2,22 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-05 — Session 2: real WhatsApp through Meta's test number
+**Built**
+- Meta webhook at `/webhooks/whatsapp`: subscription handshake (verify token), signature check (`X-Hub-Signature-256`), parsing of text, buttons, documents, images, audio and video; delivery statuses ignored.
+- Office chosen by the receiving phone number id (`WHATSAPP_ROUTES`), ready for more offices.
+- Each message id handled once (Meta retries). WhatsApp profile name kept on the lead.
+- Per-service switch: `MESSAGING_MODE=live` with everything else on stand-ins. `.env` loaded automatically.
+- Live sender checked against a fake Meta server in tests. 18 tests passing.
+- Setup guide for the office: `docs/setup/whatsapp-test-number.md`. Decision 0007.
+
+**Not yet**
+- Downloading media from Meta; message templates for office-initiated messages after 24 hours.
+- Tested against the real Meta service (waits for the guide to run the setup).
+
+**Next session (suggested)**
+- Run the setup guide together and fix whatever the real service shows; then start the web screens.
+
 ## 2026-12-05 — Session 1: project memory and backend core
 **Built**
 - Project memory: `CLAUDE.md`, Tali's 12-stage spec, decisions 0001–0006, open questions.

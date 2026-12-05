@@ -29,7 +29,7 @@ Tali's spec, version 1.1, 12 stages: `docs/spec/workflow-tali-dayan-v1.1.md`. Th
 ## Outside systems
 | System | Route | Status |
 |---|---|---|
-| WhatsApp | Meta WhatsApp Cloud API. Dev: Meta's free test number (up to 5 verified recipients) + mock | mock built |
+| WhatsApp | Meta WhatsApp Cloud API. Dev: Meta's free test number (up to 5 verified recipients) + mock | webhook and live sender built, not yet run against Meta; setup guide in `docs/setup/whatsapp-test-number.md` |
 | National Insurance representatives' site (מייצגים) | No API. An agent on an office PC with the lawyer's smart card reads the site after a morning login | mock built; terms of use to confirm with NII |
 | Net HaMishpat | Official SOAP interface, smart-card client certificate. Built for software houses | mock built; ask Courts Administration about approval |
 | Outlook calendar/mail | Microsoft Graph | mock built |
