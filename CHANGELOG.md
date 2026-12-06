@@ -5,6 +5,7 @@ Newest first. One entry per working session.
 ## 2026-12-06 — Session 3c: architecture decisions and Tali's Mishpatit answers
 - Decision 0010: three environments (development, staging on the office Azure early, production after the security review); all accounts owned by the office (GitHub organization, Microsoft 365 sign-in, Azure); web chat page for bot development; real WhatsApp number via an office member's Meta account or 360dialog (open).
 - Decision 0009 updated with Tali's answers: Mishpatit holds case management, documents, communication notes, invoices and receipts, templates, HR documents, working hours and reports; all current and past clients are there; monthly payment, notice terms to check; closed cases kept 7+ years, nothing deleted in practice.
+- Decision 0010 extended: admin account on Microsoft 365, Claude Team plan for development, Claude in Phase II only (API, per-use).
 - Roadmap and open questions updated (export questions for Mishpatit and Nir, volumes, reports in use, HR and hours).
 
 ## 2026-12-06 — Session 3b: replacing Mishpatit

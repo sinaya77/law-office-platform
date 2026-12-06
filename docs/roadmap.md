@@ -59,3 +59,4 @@ Status: **built** (in the engine, tested) · **partial** · **prototype** (click
 5. Web screens from the prototype; sign-in.
 6. Real document storage and backups, then the security review.
 7. Migration from Mishpatit and cut-over, with Mishpatit read-only for a parallel period.
+8. Phase II (decision 0010): Claude via the office API account, one task at a time — call summaries or scan sorting first, then free-text bot answers, first drafts, and an assistant screen that prepares actions for staff to confirm.
