@@ -12,6 +12,8 @@ export function botService(ctx) {
   const areas = office.practice_areas;
   const t = (key, lang) => message(office, key, lang);
   const menu = items => items.map((x, i) => `${i + 1}. ${x.label}`).join('\n');
+  // Main case types first, then the additional ones under their own heading (spec, stage 1).
+  const areaMenu = lang => areas.map((x, i) => `${i > 0 && x.tier === 'more' && areas[i - 1].tier !== 'more' ? t('more_areas', lang) + '\n' : ''}${i + 1}. ${x.label}`).join('\n');
   const pick = (items, text) => {
     const n = parseInt(String(text).trim(), 10);
     if (n >= 1 && n <= items.length) return items[n - 1];
@@ -39,12 +41,12 @@ export function botService(ctx) {
     if (s.step !== 'greeting' && HUMAN.includes(String(text).trim().toLowerCase())) {
       await finish(true);
     } else if (s.step === 'greeting') {
-      out.push(await reply(phone, `${t('greeting', 'he')}\n${t('choose_language', 'he')}\n${menu(langs)}`));
+      out.push(await reply(phone, `${t('greeting', 'he')}\n\n${t('choose_language', 'he')}\n${menu(langs)}\n\n${t('signature', 'he')}`));
       s.step = 'language';
     } else if (s.step === 'language') {
       const l = pick(langs, text);
       if (!l) out.push(await reply(phone, t('invalid_choice', s.lang)));
-      else { s.lang = l.id; s.step = 'area'; out.push(await reply(phone, `${t('choose_area', s.lang)}\n${menu(areas)}`)); }
+      else { s.lang = l.id; s.step = 'area'; out.push(await reply(phone, `${t('choose_area', s.lang)}\n${areaMenu(s.lang)}`)); }
     } else if (s.step === 'area') {
       const a = pick(areas, text);
       if (!a) out.push(await reply(phone, t('invalid_choice', s.lang)));

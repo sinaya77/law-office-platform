@@ -122,7 +122,7 @@ test('one service can go live while the rest stay mock', async () => {
 test('the WhatsApp profile name is kept on the new lead', async () => {
   const s = await serve();
   try {
-    const steps = ['שלום', '1', '7', 'שאלה כללית'];
+    const steps = ['שלום', '1', '12', 'שאלה כללית'];
     for (const [i, t] of steps.entries()) {
       const body = JSON.stringify(payload([text(`wamid.N${i}`, t)], { name: 'דנה לדוגמה' }));
       await fetch(`${s.base}/webhooks/whatsapp`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Hub-Signature-256': sign(body) }, body });

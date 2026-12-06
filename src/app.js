@@ -34,7 +34,11 @@ export function createApp({ dbFile = ':memory:', mode, clock = () => new Date(),
     const ctx = {
       office, repo, connectors, clock,
       alert: a => repo.insert(O, 'alert', { ...a, open: true, at: clock().toISOString() }),
-      send: (to, key, lang, vars) => connectors.messaging.send({ officeId: O, to, text: message(office, key, lang, vars) })
+      // Every templated client message ends with the office signature, in the client's language.
+      send: (to, key, lang, vars) => {
+        const used = office.messages[lang]?.[key] !== undefined ? lang : 'he'; // signature matches the text's language
+        return connectors.messaging.send({ officeId: O, to, text: `${message(office, key, used, vars)}\n\n${message(office, 'signature', used)}` });
+      }
     };
     ctx.billing = billingService(ctx);
     ctx.cases = caseService(ctx);

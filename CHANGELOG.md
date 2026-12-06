@@ -2,6 +2,21 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-06 — Session 3: Tali's complete spec
+**Changed**
+- Source of truth is now Tali's complete spec (64 pages): `docs/spec/workflow-tali-dayan-complete.md`. Version 1.1 marked superseded.
+- Office settings: 12 case types (5 main + 7 more) with dual-track flags; all client messages replaced with Tali's final wording; office signature in Hebrew and Russian; new texts for missed calls, committees (with the representing lawyer), reschedules, temporary disability, insurer, releases, court fee, court case, general disability (Hebrew + Russian), appeal and closing; reminder intervals.
+- Engine: signature appended to every templated client message in the text's language; two-tier case-type menu in the bot; lawyer confirms the legal classification at opening and the dual track follows it; reschedule request sends the acknowledgement message.
+- `CLAUDE.md` rewritten for the complete scope, with new rules (no automatic settlement or closing, urgent alerts stay open until handled, no requests for documents on file, phone confirmation is not service, no copying other clients' facts). New `docs/roadmap.md`. Decision 0008. README and open questions updated.
+- Prototype updated separately: stage 0 calls panel, new classification, final texts, stages 12–18 screen, general disability 1–13 screen, urgent alerts on the dashboard.
+- 21 tests passing.
+
+**Not yet**
+- Stages 0, 12–18 and general disability exist only in the prototype; see `docs/roadmap.md` for the suggested order.
+
+**Next session (suggested)**
+- Run WhatsApp against Meta's test number, then build the shared mechanisms (urgent alerts with a handled state, per-exam tracking, committees per medical field, reminder scheduler).
+
 ## 2026-12-05 — Session 2: real WhatsApp through Meta's test number
 **Built**
 - Meta webhook at `/webhooks/whatsapp`: subscription handshake (verify token), signature check (`X-Hub-Signature-256`), parsing of text, buttons, documents, images, audio and video; delivery statuses ignored.

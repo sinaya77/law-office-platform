@@ -30,7 +30,7 @@ export function billingService(ctx) {
   async function approve(id, actor) {
     need(actor, 'nofar');
     const p = get(id); at(p, 'awaiting_review');
-    await ctx.send(p.client.phone, 'payment_request', p.client.language, { name: firstName(p.client.name), amount: shekels(p.total) });
+    await ctx.send(p.client.phone, 'payment_request', p.client.language, { name: firstName(p.client.name), amount: shekels(p.total), payment_details: office.fees.payment_details || '' });
     repo.log(O, 'payment', id, actor.id, 'request_sent');
     return repo.update(O, 'payment', id, { status: 'request_sent' });
   }
@@ -38,7 +38,7 @@ export function billingService(ctx) {
   async function remind(id, actor) {
     need(actor, 'system', 'nofar');
     const p = get(id); at(p, 'request_sent');
-    await ctx.send(p.client.phone, 'payment_reminder', p.client.language, { name: firstName(p.client.name), amount: shekels(p.total) });
+    await ctx.send(p.client.phone, 'payment_reminder', p.client.language, { name: firstName(p.client.name), amount: shekels(p.total), payment_details: office.fees.payment_details || '' });
     const n = p.reminders + 1;
     if (n >= office.billing.reminders_before_escalation) ctx.alert({ to: 'nofar', paymentId: id, text: `עיכוב בתשלום: ${p.client.name} (${n} תזכורות)` });
     repo.log(O, 'payment', id, actor.id || 'system', 'reminder_sent', String(n));

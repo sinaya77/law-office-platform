@@ -74,11 +74,14 @@ export function leadService(ctx) {
     return u;
   }
 
-  async function openCase(id, actor, { lawyerId, missing = [], signed = [], combinedRoadAccident = false, feePercent }) {
+  async function openCase(id, actor, { lawyerId, missing = [], signed = [], combinedRoadAccident, feePercent, confirmedArea }) {
     need(actor, 'tali');
     const l = get(id);
     stageIs(l, 'accepted');
-    const a = area(l.area);
+    // At opening the lawyer confirms the legal classification and the parallel tracks (spec, stage 1).
+    const a = area(confirmedArea || l.area);
+    if (confirmedArea && !a) throw new InputError(`unknown practice area "${confirmedArea}"`);
+    combinedRoadAccident = combinedRoadAccident ?? a?.dual_track === 'road';
     if (!a || !a.workflow) throw new InputError(`no workflow defined yet for practice area "${l.area}"`);
     const lawyer = office.staff.find(s => s.id === lawyerId && s.roles.includes('lawyer'));
     if (!lawyer) throw new InputError('lawyerId must be a lawyer in this office');
@@ -88,7 +91,7 @@ export function leadService(ctx) {
       ...l.documents.map(f => ({ name: f, status: 'received', file: f, source: 'before_meeting' }))
     ];
     const c = repo.insert(O, 'case', {
-      lead_id: l.id, client: l.client, area: l.area, workflow: a.workflow, stage: wf.initial, lawyer_id: lawyer.id,
+      lead_id: l.id, client: l.client, area: a.id, dual_track: a.dual_track || null, workflow: a.workflow, stage: wf.initial, lawyer_id: lawyer.id,
       documents, signatures: office.signature_documents.map(n => ({ name: n, signed: signed.includes(n) })),
       fee_percent: feePercent ?? office.fees.default_percent,
       road_accident: combinedRoadAccident ? { insurer: null, policy: null, vehicle: null, insurer_email: null, limitation_date: null } : null

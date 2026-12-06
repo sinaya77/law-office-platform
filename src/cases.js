@@ -34,8 +34,8 @@ export function caseService(ctx) {
     async message(c, key, p) {
       const extra = {};
       if (key === 'missing_documents') extra.documents = missing(c).map(d => d.name).join(', ');
-      if (key === 'nii_requests_documents') extra.documents = (p.documents || []).join(', ');
-      if (key.startsWith('committee_')) Object.assign(extra, { date: dateOf(c.committee.start), time: timeOf(c.committee.start), location: c.committee.location, field: c.committee.field });
+      if (key === 'nii_requests_documents') Object.assign(extra, { documents: (p.documents || []).join(', '), due: p.due || 'המועד שנקבע' });
+      if (key.startsWith('committee_')) Object.assign(extra, { date: dateOf(c.committee.start), time: timeOf(c.committee.start), location: c.committee.location, field: c.committee.field, lawyer: (office.staff.find(s => s.id === c.lawyer_id) || {}).name || '' });
       await notify(c, key, extra);
     },
     async alert(c, arg) {

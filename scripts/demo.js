@@ -13,7 +13,7 @@ const show = title => {
   seen = app.connectors.messaging.outbox.length;
 };
 
-for (const t of ['שלום', '1', '1', '01/12/2026', 'נפלתי מסולם בעבודה', 'יד ימין']) await o.inbound({ from: PHONE, text: t });
+for (const t of ['שלום', '1', '3', '01/12/2026', 'נפלתי מסולם בעבודה', 'יד ימין']) await o.inbound({ from: PHONE, text: t });
 show('שלב 1 · שיחה עם הבוט');
 const lead = o.leads.list().at(-1);
 
