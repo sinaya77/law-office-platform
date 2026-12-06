@@ -48,7 +48,7 @@ Status: **built** (in the engine, tested) · **partial** · **prototype** (click
 | Role-based sign-in | not started (header-based actor for development) |
 | System of record replacing Mishpatit: client and case cards, document storage (encrypted, versioned, searchable, retained under the law), backups | partial (cases and documents in the engine; real file storage not started) |
 | Migration from Mishpatit: export, mapping, test imports, cut-over, read-only parallel run | not started |
-| Everything Mishpatit does today that the office still needs | list needed from the office |
+| Mishpatit features still needed (decision 0009): communication notes, invoices and receipts (via invoicing service), document templates, HR documents, staff working hours, periodic, office and client reports | not started |
 | Daily management screen (calls, leads, response times) | prototype (calls panel) |
 
 ## Suggested order

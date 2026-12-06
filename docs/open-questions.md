@@ -2,12 +2,13 @@
 
 Update this list at the end of every session. Remove items once answered and record the answer in `docs/decisions/`.
 
-## Replacing Mishpatit (decided: decision 0009)
-- What does the office use in Mishpatit today? For example: client and case cards, document storage, diary and deadlines, tasks, templates, time tracking, billing or accounting, reports. Each one in use must exist here before cut-over.
-- Can Mishpatit export the data, and in what form (Excel/CSV, database backup, document folders)? Does the vendor charge for an export?
-- Roughly how many clients, cases and documents, and how many gigabytes of files?
-- When does the Mishpatit contract renew, and what is the notice period? This sets the latest cut-over date.
-- How long must closed-case documents be kept, and who in the office approves the retention rules?
+## Replacing Mishpatit (decided: decision 0009; Tali's first answers recorded there)
+- Ask Mishpatit (with Nir, the office IT person): export formats (Excel/CSV, database backup, document folders), cost of an export, and whether notes, invoices and templates export too.
+- Volumes: roughly how many clients, cases and documents, and how many gigabytes of files?
+- Contract: exact notice period and whether a monthly plan can stop at any time. This sets the latest cut-over date.
+- Retention: confirm the legal minimum for closed files with a lawyer (Tali recalls 7 years); the office keeps everything by default.
+- Which reports does the office actually use (names or samples), so they can be rebuilt?
+- Working hours and HR documents: keep in the new platform, or use a separate attendance/HR service?
 
 ## For the office
 - Who is the guide, and how many hours a week can they give?

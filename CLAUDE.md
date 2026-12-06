@@ -47,7 +47,7 @@ Main: work+road accident, work+employer liability, work accident only, road acci
 ## Outside systems
 | System | Route | Status |
 |---|---|---|
-| Mishpatit (משפטית) | The office's current case system; **this platform replaces it** (decision 0009). Spec references to Mishpatit mean this platform | migration not started |
+| Mishpatit (משפטית) | The office's current case system (cases, documents, notes, invoices, templates, HR, hours, reports); **this platform replaces it** (decisions 0009). Spec references to Mishpatit mean this platform | migration not started; export to explore with Mishpatit and Nir (office IT) |
 | Telephony | Cloud PBX, one central number for calls and WhatsApp | not started |
 | WhatsApp | Meta WhatsApp Cloud API. Dev: Meta's free test number (up to 5 verified recipients) + mock | webhook and live sender built, not yet run against Meta; guide in `docs/setup/whatsapp-test-number.md` |
 | National Insurance representatives' site (מייצגים) | No API. Agent on an office PC with the lawyer's smart card reads the site after a morning login | mock built; terms of use to confirm with NII |
@@ -70,3 +70,6 @@ Main: work+road accident, work+employer liability, work accident only, road acci
 - When Tali's spec changes: update `docs/spec/`, the office settings, `docs/roadmap.md`, this file, and the prototype.
 - End every session by updating `CHANGELOG.md`, adding a file under `docs/decisions/` for any decision, and updating `docs/open-questions.md` and `docs/roadmap.md`.
 - Commit messages in English, imperative mood.
+
+## Environments and accounts (decision 0010)
+Development (invented data, mocks) → staging (office Azure, Israel Central, invented data, real services in test mode) → production (real clients, after the security review). Every account belongs to the office, never to a person. Bot development uses the web chat page; no personal Facebook account is required.
