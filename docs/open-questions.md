@@ -2,8 +2,12 @@
 
 Update this list at the end of every session. Remove items once answered and record the answer in `docs/decisions/`.
 
-## Architecture (most important)
-- **Mishpatit (משפטית):** the spec names it as the central case system, where documents and decisions are saved. Does the office use it today? If so, this platform should sync with it (case card pop-up, document storage, decisions) rather than replace it. Does Mishpatit offer an API or export?
+## Replacing Mishpatit (decided: decision 0009)
+- What does the office use in Mishpatit today? For example: client and case cards, document storage, diary and deadlines, tasks, templates, time tracking, billing or accounting, reports. Each one in use must exist here before cut-over.
+- Can Mishpatit export the data, and in what form (Excel/CSV, database backup, document folders)? Does the vendor charge for an export?
+- Roughly how many clients, cases and documents, and how many gigabytes of files?
+- When does the Mishpatit contract renew, and what is the notice period? This sets the latest cut-over date.
+- How long must closed-case documents be kept, and who in the office approves the retention rules?
 
 ## For the office
 - Who is the guide, and how many hours a week can they give?

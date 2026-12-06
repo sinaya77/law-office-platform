@@ -5,6 +5,8 @@ Read this first, every session. Then read `CHANGELOG.md` (latest entry), `docs/r
 ## What this is
 A case-management and automation system for Israeli law offices that handle National Insurance (ביטוח לאומי, "מל״ל"), personal-injury, insurance and court claims. The first office is **Tali Dayan Law Office (טלי דיין חברת עורכי דין)**, Ashkelon and Sderot. The system must later serve other offices, so nothing office-specific is hard-coded.
 
+This platform **replaces Mishpatit (משפטית)**, the office's current case system, and becomes the system of record for clients, cases, documents, decisions and correspondence (decision 0009).
+
 Claude is the developer. A person from the office (the "guide") sets priorities, tests with staff, holds every account and approves each release.
 
 ## Source of truth
@@ -45,7 +47,7 @@ Main: work+road accident, work+employer liability, work accident only, road acci
 ## Outside systems
 | System | Route | Status |
 |---|---|---|
-| Mishpatit (משפטית) | Named in the spec as the central case system | **open: integrate or replace** |
+| Mishpatit (משפטית) | The office's current case system; **this platform replaces it** (decision 0009). Spec references to Mishpatit mean this platform | migration not started |
 | Telephony | Cloud PBX, one central number for calls and WhatsApp | not started |
 | WhatsApp | Meta WhatsApp Cloud API. Dev: Meta's free test number (up to 5 verified recipients) + mock | webhook and live sender built, not yet run against Meta; guide in `docs/setup/whatsapp-test-number.md` |
 | National Insurance representatives' site (מייצגים) | No API. Agent on an office PC with the lawyer's smart card reads the site after a morning login | mock built; terms of use to confirm with NII |

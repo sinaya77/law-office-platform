@@ -46,7 +46,9 @@ Status: **built** (in the engine, tested) · **partial** · **prototype** (click
 | Office signature on every client message, language-matched | built |
 | Urgent alerts that stay open until handled | prototype (engine alerts are plain) |
 | Role-based sign-in | not started (header-based actor for development) |
-| Mishpatit as the central case system | open question: integrate or replace |
+| System of record replacing Mishpatit: client and case cards, document storage (encrypted, versioned, searchable, retained under the law), backups | partial (cases and documents in the engine; real file storage not started) |
+| Migration from Mishpatit: export, mapping, test imports, cut-over, read-only parallel run | not started |
+| Everything Mishpatit does today that the office still needs | list needed from the office |
 | Daily management screen (calls, leads, response times) | prototype (calls panel) |
 
 ## Suggested order
@@ -55,3 +57,5 @@ Status: **built** (in the engine, tested) · **partial** · **prototype** (click
 3. General disability workflow on top of those mechanisms.
 4. Stages 13–18 as a second workflow (insurance and court).
 5. Web screens from the prototype; sign-in.
+6. Real document storage and backups, then the security review.
+7. Migration from Mishpatit and cut-over, with Mishpatit read-only for a parallel period.

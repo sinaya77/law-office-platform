@@ -2,6 +2,10 @@
 
 Newest first. One entry per working session.
 
+## 2026-12-06 — Session 3b: replacing Mishpatit
+- Decision 0009: this platform replaces Mishpatit as the office's system of record. Spec references to Mishpatit now mean this platform.
+- Roadmap: document storage, backups and migration from Mishpatit added. Open questions: what the office uses in Mishpatit, export options, volumes, contract notice period, retention rules.
+
 ## 2026-12-06 — Session 3: Tali's complete spec
 **Changed**
 - Source of truth is now Tali's complete spec (64 pages): `docs/spec/workflow-tali-dayan-complete.md`. Version 1.1 marked superseded.
