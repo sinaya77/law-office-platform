@@ -11,7 +11,7 @@ Update this list at the end of every session. Remove items once answered and rec
 - Working hours and HR documents: keep in the new platform, or use a separate attendance/HR service?
 
 ## For the office
-- Email platform: the office uses Gmail today, not Microsoft 365 (decision 0010 assumed Microsoft 365). Choose Microsoft 365 Business or Google Workspace on the office domain for the admin account, staff sign-in and mailboxes. Waiting for Tali's list of email accounts and phone numbers and what each is used for. Note: GitHub does not accept new accounts with Outlook or Hotmail addresses; the GitHub organization can be created from the guide's existing account meanwhile.
+- Email: the office has Microsoft 365 on talidayan.co.il, with a dedicated admin mailbox (admin@) owned by the office and used by the guide to own every system account. Many staff and client communications still run through Gmail accounts; which mailboxes move to Microsoft 365 waits for Tali's list of email accounts and phone numbers. GitHub does not accept new Outlook/Hotmail sign-ups, so GitHub uses the admin@ address.
 - Who is the guide, and how many hours a week can they give?
 - Where are existing leads kept today, and roughly how many?
 - Telephony: which provider for the cloud PBX and the central number? Can the same number serve calls and WhatsApp Business?
